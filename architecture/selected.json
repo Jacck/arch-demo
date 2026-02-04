@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "problem": "local architecture-driven demo",
+    "version": "0.1.0"
+  },
+  "decisions": {
+    "compute": "local_fastapi",
+    "integration": "inprocess_queue",
+    "data_primary": "sqlite"
+  },
+  "contracts": {
+    "openapi": {
+      "title": "Events API",
+      "version": "1.0.0"
+    },
+    "events": [
+      {
+        "name": "EventReceived",
+        "version": "v1",
+        "schema_file": "interfaces/events/EventReceived.v1.schema.json"
+      }
+    ]
+  },
+  "quality_tactics": {
+    "idempotency": {
+      "key_header": "Idempotency-Key",
+      "ttl_hours": 24
+    }
+  },
+  "observability": {
+    "level": 1,
+    "signals": ["traces"],
+    "standard": "opentelemetry",
+    "backend": {
+      "kind": "phoenix-local",
+      "transport": "otlp-http",
+      "endpoint": "http://localhost:6006/v1/traces",
+      "ui": "http://localhost:6006"
+    }
+  }
+}

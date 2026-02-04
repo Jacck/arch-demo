@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "EventReceived",
+  "version": "v1",
+  "type": "object",
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "description": "Unique identifier for the event"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp when event was received"
+    },
+    "payload": {
+      "type": "object",
+      "description": "Event payload data"
+    }
+  },
+  "required": ["event_id", "timestamp", "payload"]
+}

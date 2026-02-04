@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python tools/verify.py:*)",
+      "Bash(python -m pytest:*)",
+      "Bash(pip show:*)"
+    ]
+  }
+}
